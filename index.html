@@ -35,7 +35,7 @@ input{width:100%;font-size:15px;padding:12px;border-radius:9px;border:1px solid 
 .galat{color:#ff8080;font-size:13px;min-height:18px;margin:-4px 0 8px}
 .catatan{color:var(--muted);font-size:12px;line-height:1.5;margin-top:18px}
 /* Pesan tanpa sinyal */
-#offline{display:none;padding:8px 12px;font-size:13px;line-height:1.4;background:#3a2a07;color:#ffd98a;border-bottom:1px solid #5a4410}
+#offline{display:none;padding:6px 12px;font-size:13px;text-align:center;line-height:1.4;background:#3a2a07;color:#ffd98a;border-bottom:1px solid #5a4410}
 #offline.on{display:block}
 /* Navigasi bawah */
 nav{display:flex;background:var(--panel);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
@@ -43,16 +43,17 @@ nav button{flex:1;border:0;background:none;color:var(--muted);padding:7px 4px 9p
 nav button .ik{font-size:20px;line-height:1.1}
 nav button.aktif{color:#fff;font-weight:600}
 nav button.aktif .ik{filter:drop-shadow(0 0 6px rgba(47,174,99,.7))}
-nav button.kecil{flex:0 0 64px}
+nav button.kecil{flex:0 0 56px}
+nav button.kecil .ik{font-size:24px}
 /* Menu */
-#menu{position:fixed;right:10px;bottom:calc(64px + env(safe-area-inset-bottom));width:240px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px;display:none;z-index:6;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+#menu{position:fixed;right:10px;bottom:calc(64px + env(safe-area-inset-bottom));width:190px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px;display:none;z-index:6;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 #menu button{width:100%;font-size:14px;font-weight:500;padding:10px;margin:3px 0;text-align:left;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer}
 #menu .info{font-size:12px;color:var(--muted);padding:4px 6px 6px}
 </style>
 </head>
 <body>
 
-<div id="offline">Tidak ada sinyal internet. Isian yang belum terkirim tetap di layar — tekan “Kirim” lagi setelah sinyal kembali.</div>
+<div id="offline">⚠ Tidak ada sinyal</div>
 
 <div id="isi">
   <div id="muat">Memuat…</div>
@@ -61,23 +62,19 @@ nav button.kecil{flex:0 0 64px}
   <div id="awal">
     <div class="kotak">
       <img src="icons/icon-192.png" alt="">
-      <h1>Monitoring IPP Kupang</h1>
-      <p class="sub">PLTS IPP Kupang · Zona A–E<br>PT Surya Energi Indotama</p>
+      <h1>IPP Kupang</h1>
+      <p class="sub">PT Surya Energi Indotama</p>
 
-      <button class="utama" onclick="pilihSEI()">Masuk dengan akun SEI</button>
-      <p class="catatan" style="margin-top:8px;text-align:center">Untuk karyawan @suryaenergi.com</p>
+      <button class="utama" onclick="pilihSEI()">Akun SEI</button>
 
-      <div class="pisah">atau, untuk tamu</div>
+      <div class="pisah">tamu</div>
 
-      <label for="kode">Kode akses atau link tamu</label>
-      <input id="kode" placeholder="Tempel kode / link dari tim O&amp;M SEI" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <input id="kode" placeholder="Kode tamu" autocomplete="off" autocapitalize="off" spellcheck="false">
       <div class="galat" id="galat"></div>
-      <button onclick="pilihTamu()">Masuk sebagai tamu</button>
+      <button onclick="pilihTamu()">Masuk</button>
 
       <div class="pisah">tim lapangan</div>
-      <button onclick="tab('lap')">📋 Isi Laporan O&amp;M</button>
-
-      <p class="catatan">Pilihan masuk disimpan di HP ini. Untuk mengganti, ketuk ⋯ Menu di kanan bawah.</p>
+      <button onclick="tab('lap')">📋 Laporan</button>
     </div>
   </div>
 
@@ -86,16 +83,16 @@ nav button.kecil{flex:0 0 64px}
 </div>
 
 <nav>
-  <button id="nMon" onclick="tab('mon')"><span class="ik">📈</span>Monitoring</button>
-  <button id="nLap" onclick="tab('lap')"><span class="ik">📋</span>Laporan O&amp;M</button>
-  <button class="kecil" id="gear" onclick="toggleMenu()" aria-label="Menu"><span class="ik">⋯</span>Menu</button>
+  <button id="nMon" onclick="tab('mon')"><span class="ik">📈</span>Monitor</button>
+  <button id="nLap" onclick="tab('lap')"><span class="ik">📋</span>Laporan</button>
+  <button class="kecil" id="gear" onclick="toggleMenu()" aria-label="Menu"><span class="ik">⋯</span></button>
 </nav>
 
 <div id="menu">
   <div class="info" id="infoMode"></div>
-  <button onclick="muatUlang()">↻ Muat ulang halaman ini</button>
-  <button onclick="bukaBrowser()">Buka di browser</button>
-  <button onclick="gantiAkses()">Ganti cara masuk Monitoring</button>
+  <button onclick="muatUlang()">↻ Muat ulang</button>
+  <button onclick="bukaBrowser()">↗ Buka di browser</button>
+  <button onclick="gantiAkses()">⇄ Ganti akses</button>
 </div>
 
 <script>
@@ -148,7 +145,7 @@ function tab(t){
 
 function perbaruiInfo(){
   const a = baca();
-  $('infoMode').textContent = 'Monitoring: ' + (!aksesValid(a) ? 'belum masuk' : a.mode === 'tamu' ? 'masuk sebagai tamu' : 'masuk dengan akun SEI');
+  $('infoMode').textContent = !aksesValid(a) ? 'Belum masuk' : a.mode === 'tamu' ? 'Tamu' : 'Akun SEI';
 }
 
 function masuk(a){ simpan(a); $('fMon').removeAttribute('src'); tab('mon'); }
@@ -164,7 +161,7 @@ function ambilKode(t){
 function pilihTamu(){
   const k = ambilKode($('kode').value);
   const g = $('galat');
-  if (!k){ g.textContent = 'Kode atau link tidak valid. Periksa lagi kiriman dari tim O&M SEI.'; return; }
+  if (!k){ g.textContent = 'Kode tidak valid'; return; }
   g.textContent = '';
   masuk({ mode:'tamu', kode:k });
 }

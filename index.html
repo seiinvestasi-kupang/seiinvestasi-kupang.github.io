@@ -105,6 +105,9 @@ const DOMAIN = 'suryaenergi.com';
 const URL_SEI = 'https://script.google.com/a/macros/' + DOMAIN + '/s/' + DEPLOY_ID + '/exec';
 const URL_TAMU = 'https://script.google.com/macros/s/' + DEPLOY_ID + '/exec?k=';
 const URL_LAPORAN = 'https://script.google.com/macros/s/' + LAPORAN_ID + '/exec';
+const URL_LAPORAN_SEI = 'https://script.google.com/a/macros/' + DOMAIN + '/s/' + LAPORAN_ID + '/exec';
+/* HP yang login akun SEI memakai link domain (menghindari galat "tidak dapat membuka file" bila ada beberapa akun Google) */
+function urlLap(){ const a = baca(); return a && a.mode === 'sei' ? URL_LAPORAN_SEI : URL_LAPORAN; }
 /* ====================================================== */
 
 const KUNCI = 'ippKupangAkses', KUNCI_TAB = 'ippKupangTab';
@@ -132,7 +135,7 @@ function tab(t){
   $('fMon').classList.remove('aktif'); $('fLap').classList.remove('aktif');
   $('awal').style.display = 'none'; $('muat').style.display = 'none';
   if (t === 'lap'){
-    if (!$('fLap').getAttribute('src')) muatFrame($('fLap'), URL_LAPORAN);
+    if (!$('fLap').getAttribute('src')) muatFrame($('fLap'), urlLap());
     $('fLap').classList.add('aktif');
   } else {
     const a = baca();
@@ -148,7 +151,7 @@ function perbaruiInfo(){
   $('infoMode').textContent = !aksesValid(a) ? 'Belum masuk' : a.mode === 'tamu' ? 'Tamu' : 'Akun SEI';
 }
 
-function masuk(a){ simpan(a); $('fMon').removeAttribute('src'); tab('mon'); }
+function masuk(a){ simpan(a); $('fMon').removeAttribute('src'); $('fLap').removeAttribute('src'); tab('mon'); }
 function pilihSEI(){ masuk({ mode:'sei' }); }
 
 /* Terima kode saja, atau link tamu lengkap (…/exec?k=KODE) */
@@ -167,7 +170,7 @@ function pilihTamu(){
 }
 
 function toggleMenu(){ perbaruiInfo(); const m = $('menu'); m.style.display = m.style.display === 'block' ? 'none' : 'block'; }
-function urlAktif(){ const a = baca(); return aktif === 'lap' ? URL_LAPORAN : (aksesValid(a) ? urlDari(a) : ''); }
+function urlAktif(){ const a = baca(); return aktif === 'lap' ? urlLap() : (aksesValid(a) ? urlDari(a) : ''); }
 function muatUlang(){
   toggleMenu();
   const u = urlAktif(); if (!u) return;
